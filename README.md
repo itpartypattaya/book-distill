@@ -61,7 +61,7 @@
 ## Установка
 
 ```bash
-git clone https://github.com/<вы>/book-distill ~/.claude/skills/book-distill
+git clone https://github.com/ilia-pluzhnikov/book-distill ~/.claude/skills/book-distill
 ```
 
 Каталог обязан называться `book-distill` — имя каталога должно совпадать с полем `name`, иначе

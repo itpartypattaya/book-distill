@@ -60,7 +60,7 @@ done-criteria · **B** when *not* to apply it, pitfalls, the author's blind spot
 ## Install
 
 ```bash
-git clone https://github.com/<you>/book-distill ~/.claude/skills/book-distill
+git clone https://github.com/ilia-pluzhnikov/book-distill ~/.claude/skills/book-distill
 ```
 
 The directory must be named `book-distill` — it has to match the `name` field or Claude Code
