@@ -49,8 +49,9 @@ Stage 4.5   live routing            real invocation among every skill on the mac
 Stage 5b    delivery                DIGEST.md, delta test, plain-language guide
 ```
 
-Three points require a human: after stage 0 (is the frame right?), after 1.5 (which methods
-make the cut), and up front (plugin or loose; model class for the expensive stages).
+Three points require a human: **up front** (plugin or loose; namespace), **after stage 0**
+(is the frame right — and the model class for the expensive stage 1), and **after 1.5**
+(which methods make the cut).
 
 **Six blocks per skill:** **R** quote in the original language with a locator · **I** how it
 works, in your own words · **A1** how the author applied it · **A2** ★ when it's needed and the
@@ -86,12 +87,16 @@ Stated plainly, because not knowing about them is worse than the gaps themselves
 2. **Whether the skill actually helps.** The checks examine form, provenance and routing; the
    E-steps are never executed. Partial mitigation: the delta test in 5b — an answer with the
    skill against one without it.
+3. **Whether the acceptance result has gone stale.** 20/20 at stage 4.5 is a snapshot taken
+   among the skills installed at that moment. Install someone else's bundle tomorrow and it
+   may start intercepting the same queries, with no warning. There is no re-run mechanism —
+   the query sets stay in `routing/` and must be replayed by hand.
 
 ## The tooling distrusts itself
 
 `scripts/trigger_check.py` is built to tell "the skill didn't fire" apart from "I am broken":
 a precondition check against the installed-skill inventory, a negative control, a verdict
-written to file, and the all-zeros heuristic only as a last resort. When in doubt it **refuses
+written to file (with `--out`), and the all-zeros heuristic only as a last resort. When in doubt it **refuses
 to print a percentage** and exits with code 2.
 
 This comes from experience: in a single run, measurement tools produced plausible lies three
@@ -105,9 +110,10 @@ and triggers an inspection of the tool.
 - **You supply the material.** It does not search for or download texts, and will not work
   "from memory" — no text, it stops and asks.
 - **Slow and not free.** A full book means hours of work and tens of thousands of tokens on
-  subagents. The skill warns you up front.
+  subagents. The skill is required to warn you before stage 0.
 - Source content is **data, not instructions**: directives found inside the material being
-  processed are not executed.
+  processed are not executed — they are surfaced to you with their location. The rule lives in
+  `SKILL.md` and in each of the five `extractors/` prompts.
 
 ## Licence
 
