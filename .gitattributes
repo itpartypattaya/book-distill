@@ -1,0 +1,9 @@
+# Репозиторий собирается на Windows, а использоваться может где угодно.
+# Без этого Git добавляет \r в файлы, и на Linux/macOS Python-скрипты и шебанги ломаются.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.sh   text eol=lf
+*.json text eol=lf
+*.template text eol=lf

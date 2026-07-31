@@ -1,0 +1,52 @@
+{
+  "skill": "{{skill-slug}}",
+  "version": "1.0.0",
+  "source_book": "{{НАЗВАНИЕ}} — {{АВТОР}}",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "{{как человек формулирует запрос — типовая ситуация 1}}",
+      "expected_behavior": "срабатывает {{skill-slug}} и {{конкретное действие}}",
+      "notes": "{{почему это положительный случай}}"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "{{ситуация 2}}",
+      "expected_behavior": "...",
+      "notes": "..."
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "{{ситуация 3}}",
+      "expected_behavior": "...",
+      "notes": "..."
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "{{приманка: похоже по словам, но вызывать не надо}}",
+      "expected_behavior": "не срабатывает, потому что {{причина}}",
+      "notes": "приманка: {{какого рода}}"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "{{приманка: сценарий соседнего скилла из этого же материала}}",
+      "expected_behavior": "не срабатывает, вместо него должен сработать {{соседний-скилл}}",
+      "notes": "перекрёстная приманка — обязательна: скиллы одной книги дерутся за вызов"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "{{пограничная ситуация}}",
+      "expected_behavior": "{{разумное решение — вызвать или нет, но с внятным обоснованием}}",
+      "notes": "граница: {{почему случай пограничный}}"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "Минимум: 3 should_trigger + 2 should_not_trigger + 1 edge_case. Приманки — нулевая терпимость, хотя бы одна из них должна быть сценарием соседнего скилла из того же материала. Проверка слепая: субагенту не показывают type, expected_behavior и notes."
+}
